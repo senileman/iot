@@ -1,0 +1,543 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ôn tập IoT</title>
+<style>
+:root{--bg:#fff;--fg:#1a1a1a;--muted:#666;--line:#e5e5e5;--accent:#0a6;--code:#f6f6f6}
+@media (prefers-color-scheme:dark){:root{--bg:#161616;--fg:#e8e8e8;--muted:#999;--line:#2c2c2c;--accent:#4c9;--code:#202020}}
+body{margin:0 auto;max-width:44rem;padding:2rem 1.25rem 4rem;background:var(--bg);color:var(--fg);font:16px/1.65 system-ui,-apple-system,"Segoe UI",sans-serif}
+h1{font-size:1.6rem;margin:2.5rem 0 1rem}
+h2{font-size:1.15rem;margin:2rem 0 .75rem;padding-bottom:.3rem;border-bottom:1px solid var(--line)}
+hr{border:0;border-top:1px solid var(--line);margin:2.5rem 0}
+dt{font-weight:600;margin-top:.9rem}
+dd{margin:.1rem 0 0}
+.q{margin:1.25rem 0}
+.q p{margin:0 0 .3rem}
+.o{list-style:none;padding:0;margin:0}
+.o li{padding:.1rem 0 .1rem 1rem}
+.a{margin:.3rem 0 0;color:var(--accent);font-weight:600}
+pre{background:var(--code);padding:1rem;border-radius:6px;overflow-x:auto;font-size:.85rem;line-height:1.5}
+code{font-family:ui-monospace,Menlo,Consolas,monospace}
+</style>
+</head>
+<body>
+<h1>Ôn tập IoT</h1>
+<h2>Các thuật ngữ, khái niệm cần biết:</h2>
+<dl>
+<dt>IoT (Internet of Things)</dt><dd>Có nhiều khái niệm và định nghĩa về IoT khác nhau. Ví dụ, theo IoT Association: &quot;IoT là mạng lưới các thiết bị vật lý được kết nối với Internet, cho phép thu thập và trao đổi dữ liệu mà không cần sự can thiệp của con người.&quot;</dd>
+<dt>Thiết bị thông minh (Smart Devices)</dt><dd>Các thiết bị có khả năng thu thập dữ liệu thông qua cảm biến, xử lý và truyền dữ liệu, thường được kết nối với Internet.</dd>
+<dt>Vật thể (Thing)</dt><dd>Một đối tượng vật lý hoặc ảo có thể được định danh và tích hợp vào mạng truyền thông.</dd>
+<dt>Gateway (Cổng kết nối)</dt><dd>Thiết bị trung gian giúp kết nối các thiết bị IoT với mạng Internet.</dd>
+<dt>M2M (Machine to Machine)</dt><dd>Giao tiếp trực tiếp giữa các thiết bị mà không cần sự can thiệp của con người.</dd>
+<dt>RFID (Radio Frequency Identification)</dt><dd>Công nghệ nhận dạng bằng sóng vô tuyến, dùng để định danh và theo dõi đối tượng.</dd>
+<dt>NFC (Near Field Communication)</dt><dd>Công nghệ truyền dữ liệu không dây tầm ngắn, thường dùng trong thanh toán và nhận dạng.</dd>
+<dt>Smart Home (Nhà thông minh)</dt><dd>Hệ thống nhà ở sử dụng thiết bị IoT để tự động hóa và điều khiển từ xa.</dd>
+<dt>Thiết bị đeo thông minh (Wearables)</dt><dd>Các thiết bị như đồng hồ, vòng tay, kính,... có khả năng theo dõi sức khỏe và hoạt động.</dd>
+<dt>Smart City (Thành phố thông minh)</dt><dd>Ứng dụng IoT trong quản lý đô thị như giao thông, môi trường, năng lượng,...</dd>
+<dt>Smart Farming (Nông nghiệp thông minh)</dt><dd>Sử dụng cảm biến và thiết bị IoT để giám sát và tối ưu hóa quá trình trồng trọt và chăn nuôi.</dd>
+<dt>Smart Retail (Bán lẻ thông minh)</dt><dd>Kệ hàng và máy bán hàng tự động tích hợp cảm biến để giám sát và phân tích hành vi khách hàng.</dd>
+<dt>Độ tin cậy và bảo mật trong IoT</dt><dd>thiết bị IoT thường có bộ nhớ và năng lượng hạn chế nên khó áp dụng mã hóa mạnh. Rủi ro điển hình là nghe lén dữ liệu, giả mạo thiết bị, mật khẩu mặc định và firmware không được cập nhật. Biện pháp cơ bản gồm xác thực thiết bị, mã hóa đường truyền (TLS/DTLS), đổi mật khẩu mặc định và cập nhật firmware định kỳ.</dd>
+<dt>Độ tin cậy hoạt động</dt><dd>hệ thống vẫn phải làm việc khi mạng chập chờn hoặc pin yếu, thường bằng cách lưu đệm dữ liệu trên thiết bị, truyền lại khi có kết nối và dự phòng nguồn.</dd>
+</dl>
+<h2>Câu hỏi lý thuyết:</h2>
+<div class="q"><p><b>Câu 1.</b> Định nghĩa: &quot;IoT là một cơ sở hạ tầng toàn cầu cho xã hội thông tin, cho phép các dịch vụ tiên tiến bằng cách liên kết các vật thể (vật lý hoặc ảo) dựa trên các công nghệ thông tin và truyền thông hiện có và tương lai.&quot; là định nghĩa của tổ chức nào sau đây?</p><ul class="o">
+<li>A. ITU (International Telecommunication Union)</li>
+<li>B. IETF (Internet Engineering Task Force)</li>
+<li>C. IEEE (Institute of Electrical and Electronics Engineers)</li>
+<li>D. WSIS (World Summit on the Information Society)</li>
+</ul><p class="a">Đáp án: A</p>
+</div>
+<div class="q"><p><b>Câu 2.</b> Định nghĩa: &quot;IoT là mạng lưới các đối tượng vật lý có chứa công nghệ nhúng để tương tác với các trạng thái bên trong của chúng hoặc môi trường bên ngoài.&quot; là định nghĩa của tổ chức/cá nhân nào sau đây?</p><ul class="o">
+<li>A. Kevin Ashton</li>
+<li>B. Gartner</li>
+<li>C. IEEE (Institute of Electrical and Electronics Engineers)</li>
+<li>D. WSIS (World Summit on the Information Society)</li>
+</ul><p class="a">Đáp án: B</p>
+</div>
+<div class="q"><p><b>Câu 3.</b> Đâu không phải là ưu điểm khi ứng dụng IoT vào trong các dây chuyền sản xuất (các cảm biến được gắn vào máy móc để theo dõi hoạt động của chúng)?</p><ul class="o">
+<li>A. Đưa ra cảnh báo về sự cố hỏng hóc có thể xảy ra</li>
+<li>B. Theo dõi lượng năng lượng tiêu thụ</li>
+<li>C. Đưa ra chế độ hoạt động tiết kiệm nhất</li>
+<li>D. Có nguy cơ bị đánh cắp dữ liệu</li>
+</ul><p class="a">Đáp án: D</p>
+</div>
+<div class="q"><p><b>Câu 4.</b> Đâu không phải là một ứng dụng IoT?</p><ul class="o">
+<li>A. Nhà thông minh</li>
+<li>B. Hệ thống giao thông thông minh</li>
+<li>C. Web 2.0</li>
+<li>D. Tự động hóa công nghiệp</li>
+</ul><p class="a">Đáp án: C</p>
+</div>
+<div class="q"><p><b>Câu 5.</b> IoT giúp gì cho doanh nghiệp?</p><ul class="o">
+<li>A. Giảm hiệu suất</li>
+<li>B. Nâng cao hiệu quả hoạt động</li>
+<li>C. Tăng chi phí sản xuất</li>
+<li>D. Thu thập thông tin khách hàng</li>
+</ul><p class="a">Đáp án: B</p>
+</div>
+<div class="q"><p><b>Câu 6.</b> Thuật ngữ &quot;Internet of Things&quot; đã được Kevin Ashton đề xuất vào năm nào?</p><ul class="o">
+<li>A. Năm 1969</li>
+<li>B. Năm 1984</li>
+<li>C. Năm 1999</li>
+<li>D. Năm 2010</li>
+</ul><p class="a">Đáp án: C</p>
+</div>
+<div class="q"><p><b>Câu 7.</b> Đâu không phải là một ứng dụng IoT trong nhà thông minh (Smart home)?</p><ul class="o">
+<li>A. Bật/tắt thiết bị bằng công tắc cơ học</li>
+<li>B. Bật/tắt thiết bị từ xa</li>
+<li>C. Kiểm soát an ninh</li>
+<li>D. Tự động điều chỉnh hệ thống chiếu sáng</li>
+</ul><p class="a">Đáp án: A</p>
+</div>
+<div class="q"><p><b>Câu 8.</b> Rủi ro khi dữ liệu được truyền qua các kênh IoT không an toàn là gì?</p><ul class="o">
+<li>A. Giảm tốc độ kết nối</li>
+<li>B. Tăng dung lượng bộ nhớ của thiết bị</li>
+<li>C. Tăng chi phí bảo trì</li>
+<li>D. Mất kiểm soát thiết bị</li>
+</ul><p class="a">Đáp án: D</p>
+</div>
+<div class="q"><p><b>Câu 9.</b> IoT cần đảm bảo điều gì khi xử lý dữ liệu?</p><ul class="o">
+<li>A. Chỉ lưu dữ liệu trên thiết bị</li>
+<li>B. Bảo mật dữ liệu</li>
+<li>C. Phải có kết nối vào mạng LAN</li>
+<li>D. Phải có cơ cấu chấp hành trong hệ thống</li>
+</ul><p class="a">Đáp án: B</p>
+</div>
+<div class="q"><p><b>Câu 10.</b> Đặc điểm &quot;kết nối liên tục&quot; của IoT mang lại lợi ích gì?</p><ul class="o">
+<li>A. Giao tiếp thời gian thực</li>
+<li>B. Giảm thiểu dữ liệu lưu trữ</li>
+<li>C. Không cần quan tâm đến bảo mật</li>
+<li>D. Giảm số lượng cảm biến cần sử dụng</li>
+</ul><p class="a">Đáp án: A</p>
+</div>
+<div class="q"><p><b>Câu 11.</b> Biện pháp nào sau đây giúp giảm nguy cơ thiết bị IoT bị chiếm quyền điều khiển?</p><ul class="o">
+<li>A. Giữ nguyên mật khẩu mặc định của nhà sản xuất để dễ bảo trì</li>
+<li>B. Đổi mật khẩu mặc định và cập nhật firmware định kỳ</li>
+<li>C. Tắt toàn bộ cảm biến của thiết bị</li>
+<li>D. Chỉ cho thiết bị kết nối bằng sóng không dây</li>
+</ul><p class="a">Đáp án: B</p>
+</div>
+<div class="q"><p><b>Câu 12.</b> Hệ thống IoT mất kết nối mạng vài phút nhưng không mất dữ liệu đo. Thiết kế nào giúp đạt điều này?</p><ul class="o">
+<li>A. Lưu đệm dữ liệu trên thiết bị và gửi bù khi có mạng trở lại</li>
+<li>B. Tăng độ phân giải của bộ ADC</li>
+<li>C. Giảm tần số lấy mẫu của cảm biến xuống bằng 0</li>
+<li>D. Thêm một đèn LED báo trạng thái</li>
+</ul><p class="a">Đáp án: A</p>
+</div>
+<h2>Các thuật ngữ, khái niệm cần biết:</h2>
+<dl>
+<dt>Cảm biến (Sensor)</dt><dd>Thiết bị chuyển đổi đại lượng vật lý (như nhiệt độ, áp suất...) thành tín hiệu điện (như điện áp, dòng điện...) để đo lường và xử lý.</dd>
+<dt>Cơ cấu chấp hành (Actuator)</dt><dd>Thiết bị thực hiện hành động dựa trên tín hiệu nhận được từ cảm biến.</dd>
+<dt>Đường cong chuẩn cảm biến</dt><dd>Biểu đồ hoặc phương trình mô tả mối quan hệ giữa đầu vào (đại lượng đo) và đầu ra (tín hiệu điện) của cảm biến.</dd>
+<dt>Chuẩn cảm biến (Sensor Calibration)</dt><dd>Quá trình xác lập mối quan hệ giữa giá trị đo được và giá trị thực của đại lượng đo, nhằm đảm bảo độ chính xác.</dd>
+<dt>Độ nhạy của cảm biến</dt><dd>Mức độ thay đổi của tín hiệu đầu ra khi đại lượng đầu vào thay đổi. Độ nhạy cao giúp cảm biến phản ứng tốt với biến đổi nhỏ.</dd>
+<dt>Độ tuyến tính của cảm biến</dt><dd>Mức độ mà đầu ra của cảm biến thay đổi tuyến tính theo đầu vào. Cảm biến tuyến tính dễ xử lý và hiệu chỉnh.</dd>
+<dt>Sai số và độ chính xác</dt><dd>Sai số là sự chênh lệch giữa giá trị đo được và giá trị thực của đại lượng cần đo. Độ chính xác phản ánh mức độ gần đúng của kết quả đo so với giá trị thực.</dd>
+<dt>Thời gian hồi đáp</dt><dd>Khoảng thời gian cảm biến cần để phản ứng với sự thay đổi của đại lượng đo và đạt đến giá trị ổn định.</dd>
+<dt>Vùng làm việc danh định</dt><dd>Khoảng giá trị của đại lượng đo mà cảm biến có thể hoạt động ổn định và chính xác.</dd>
+<dt>Dữ liệu cảm biến (Sensor Data)</dt><dd>Là dữ liệu được thu thập từ các cảm biến đo lường các yếu tố vật lý như nhiệt độ, độ ẩm, ánh sáng, áp suất,... và được sử dụng để phân tích, điều khiển hoặc ra quyết định.</dd>
+<dt>Xử lý dữ liệu (Data Processing)</dt><dd>Quá trình thu thập, làm sạch, biến đổi, lưu trữ và phân tích dữ liệu để tạo ra thông tin có giá trị phục vụ cho các ứng dụng IoT.</dd>
+<dt>Thuật toán K-Means</dt><dd>Một thuật toán phân cụm dữ liệu, chia dữ liệu thành K nhóm dựa trên khoảng cách giữa các điểm dữ liệu và tâm cụm.</dd>
+<dt>Giải thuật cây nhị phân (Binary Tree Classification)</dt><dd>Phương pháp phân loại dữ liệu bằng cách chia nhỏ tập dữ liệu theo các thuộc tính, tạo thành cây quyết định với các nhánh là điều kiện và lá là kết quả phân loại.</dd>
+<dt>Mô hình Gaussian Mixture (GMM)</dt><dd>Mô hình xác suất dùng để phân cụm dữ liệu theo cách tiếp cận mềm, cho phép một điểm dữ liệu thuộc về nhiều cụm với xác suất khác nhau.</dd>
+<dt>Xử lý dữ liệu ngoại lệ (Outlier Detection)</dt><dd>Quá trình phát hiện và xử lý các giá trị bất thường trong dữ liệu cảm biến, nhằm đảm bảo độ chính xác và tin cậy của phân tích.</dd>
+<dt>Phân tích thành phần chính (PCA - Principal Component Analysis)</dt><dd>Kỹ thuật giảm chiều dữ liệu, trích xuất các thành phần chính để phát hiện các điểm dữ liệu bất thường hoặc ngoại lệ.</dd>
+<dt>Khuếch đại tín hiệu</dt><dd>tín hiệu từ cảm biến thường rất nhỏ (cỡ mV), cần khuếch đại (ví dụ bằng op-amp) để đưa về dải điện áp mà bộ ADC đọc được.</dd>
+<dt>Lọc tín hiệu</dt><dd>loại bỏ nhiễu bằng bộ lọc thông thấp, thông cao hoặc thông dải ở mạch tương tự; trên vi điều khiển thường dùng lọc số như trung bình trượt (moving average).</dd>
+<dt>ADC (Analog-to-Digital Converter)</dt><dd>bộ chuyển đổi tương tự sang số. ADC n bit chia dải điện áp tham chiếu thành 2^n mức. ADC của Arduino Uno có 10 bit nên analogRead trả về giá trị từ 0 đến 1023 ứng với 0–5 V (mỗi bước khoảng 4,88 mV).</dd>
+<dt>DAC (Digital-to-Analog Converter)</dt><dd>bộ chuyển đổi số sang tương tự. Arduino Uno không có DAC thật; hàm analogWrite tạo tín hiệu PWM (điều chế độ rộng xung) với giá trị 0–255 để mô phỏng điện áp thay đổi.</dd>
+<dt>Định lý lấy mẫu (Nyquist)</dt><dd>tần số lấy mẫu phải từ hai lần tần số cao nhất của tín hiệu trở lên để khôi phục tín hiệu mà không bị méo.</dd>
+</dl>
+<h2>Câu hỏi lý thuyết:</h2>
+<div class="q"><p><b>Câu 1.</b> Đâu là mô tả đúng nhất về thuộc tính “Độ nhạy” của cảm biến IoT?</p><ul class="o">
+<li>A. Giá trị tối đa của hiện tượng mà cảm biến có thể đo được</li>
+<li>B. Khoảng giá trị tối đa và tối thiểu của hiện tượng mà cảm biến có thể đo được</li>
+<li>C. Sự thay đổi tối thiểu của thông số đo được gây ra thay đổi có thể phát hiện được trong tín hiệu đầu ra</li>
+<li>D. Giá trị tối thiểu của hiện tượng mà cảm biến có thể đo được</li>
+</ul><p class="a">Đáp án: C</p>
+</div>
+<div class="q"><p><b>Câu 2.</b> Đâu là mô tả đúng nhất về thuộc tính “Độ phân giải” của cảm biến IoT?</p><ul class="o">
+<li>A. Khoảng giá trị tối đa và tối thiểu của hiện tượng mà cảm biến có thể đo được</li>
+<li>B. Sự thay đổi tối thiểu trong hiện tượng mà cảm biến có thể phát hiện</li>
+<li>C. Sự thay đổi tối thiểu của thông số đo được gây ra thay đổi có thể phát hiện được trong tín hiệu đầu ra</li>
+<li>D. Ngưỡng giá trị cảm biến có thể phát hiện được sự xuất hiện của đối tượng cần quan sát</li>
+</ul><p class="a">Đáp án: B</p>
+</div>
+<div class="q"><p><b>Câu 3.</b> Đâu không phải là một tính năng mà một cảm biến tốt cần có?</p><ul class="o">
+<li>A. Có độ phân giải cao với các hiện tượng vật lý khác với hiện tượng mà nó đo</li>
+<li>B. Có độ nhạy cao với hiện tượng mà nó đo</li>
+<li>C. Không nhạy với các hiện tượng vật lý khác với hiện tượng mà nó đo</li>
+<li>D. Không sửa đổi hiện tượng đo trong quá trình đo</li>
+</ul><p class="a">Đáp án: A</p>
+</div>
+<div class="q"><p><b>Câu 4.</b> Đâu là phát biểu sai khi nói về Cơ cấu chấp hành (bộ truyền động; thiết bị chấp hành) IoT?</p><ul class="o">
+<li>A. Cơ cấu chấp hành IoT là một thiết bị quan sát một hoặc nhiều thuộc tính của một thực thể vật lý và chuyển đổi các thuộc tính đó thành thông tin</li>
+<li>B. Cơ cấu chấp hành IoT là một thiết bị có thể thay đổi một hoặc nhiều thuộc tính của một thực thể vật lý để đáp ứng với thông tin nhận được</li>
+<li>C. Một hệ thống IoT có thể không cần sử dụng đến cơ cấu chấp hành IoT</li>
+<li>D. Có thể phân loại cơ cấu chấp hành IoT theo nguồn năng lượng mà chúng cần để tạo chuyển động</li>
+</ul><p class="a">Đáp án: A</p>
+</div>
+<div class="q"><p><b>Câu 5.</b> Tại sao cần phải xử lý dữ liệu cảm biến?</p><ul class="o">
+<li>A. Để tăng tốc độ truyền dữ liệu cảm biến</li>
+<li>B. Để giảm chi phí triển khai hệ thống</li>
+<li>C. Để tăng tuổi thọ thiết bị</li>
+<li>D. Dữ liệu có thể bị thiếu hoặc nhiễu</li>
+</ul><p class="a">Đáp án: D</p>
+</div>
+<div class="q"><p><b>Câu 6.</b> Ký hiệu các bước xử lý như sau: (1) Thu thập dữ liệu; (2) Biến đổi dữ liệu; (3) Lọc dữ liệu; (4) Phân tích dữ liệu; (5) Trình bày kết quả; (6) Tổ chức và lưu trữ: Đâu là thứ tự đúng trong quá trình xử lý dữ liệu cảm biến?</p><ul class="o">
+<li>A. 1-2-3-4-5-6</li>
+<li>B. 1-3-2-6-4-5</li>
+<li>C. 1-6-2-3-4-5</li>
+<li>D. 1-2-3-5-4-6</li>
+</ul><p class="a">Đáp án: B</p>
+</div>
+<div class="q"><p><b>Câu 7.</b> Ở bước tổ chức và lưu trữ trong quá trình xử lý dữ liệu cảm biến, “Sắp xếp và lưu trữ dữ liệu theo một cách có tổ chức” để làm gì?</p><ul class="o">
+<li>A. thu thập dữ liệu từ các nguồn khác nhau</li>
+<li>B. loại bỏ dữ liệu không chính xác</li>
+<li>C. dễ dàng truy cập và tìm kiếm</li>
+<li>D. chuyển đổi dữ liệu ban đầu thành định dạng phù hợp</li>
+</ul><p class="a">Đáp án: C</p>
+</div>
+<div class="q"><p><b>Câu 8.</b> Một trong những ứng dụng chính của cảm biến tiệm cận là gì?</p><ul class="o">
+<li>A. Phát hiện mức chất lỏng</li>
+<li>B. Đo cường độ ánh sáng</li>
+<li>C. Xác định sự hiện diện của vật thể</li>
+<li>D. Phân tích nồng độ chất khí</li>
+</ul><p class="a">Đáp án: C</p>
+</div>
+<div class="q"><p><b>Câu 9.</b> Đại lượng đầu vào của cảm biến thường được gọi là gì?</p><ul class="o">
+<li>A. Đáp ứng</li>
+<li>B. Kích thích</li>
+<li>C. Tín hiệu</li>
+<li>D. Vùng làm việc danh định</li>
+</ul><p class="a">Đáp án: B</p>
+</div>
+<div class="q"><p><b>Câu 10.</b> Nguyên lý hoạt động của cảm biến quang dựa trên hiện tượng gì?</p><ul class="o">
+<li>A. Phản xạ ánh sáng</li>
+<li>B. Hấp thụ ánh sáng</li>
+<li>C. Khúc xạ ánh sáng</li>
+<li>D. Biến đổi ánh sáng thành điện</li>
+</ul><p class="a">Đáp án: D</p>
+</div>
+<div class="q"><p><b>Câu 11.</b> ADC 10 bit của Arduino Uno với điện áp tham chiếu 5 V trả về giá trị xấp xỉ bao nhiêu khi điện áp đầu vào là 2,5 V?</p><ul class="o">
+<li>A. 256</li>
+<li>B. 512</li>
+<li>C. 1023</li>
+<li>D. 2500</li>
+</ul><p class="a">Đáp án: B</p>
+</div>
+<div class="q"><p><b>Câu 12.</b> Một ADC 8 bit có bao nhiêu mức lượng tử hóa?</p><ul class="o">
+<li>A. 8</li>
+<li>B. 128</li>
+<li>C. 256</li>
+<li>D. 512</li>
+</ul><p class="a">Đáp án: C</p>
+</div>
+<div class="q"><p><b>Câu 13.</b> Mục đích chính của bộ lọc thông thấp đặt sau cảm biến là gì?</p><ul class="o">
+<li>A. Loại bỏ các thành phần tần số cao (nhiễu)</li>
+<li>B. Loại bỏ thành phần điện áp một chiều</li>
+<li>C. Khuếch đại biên độ tín hiệu</li>
+<li>D. Đổi tín hiệu số thành tín hiệu tương tự</li>
+</ul><p class="a">Đáp án: A</p>
+</div>
+<h2>Các thuật ngữ, khái niệm cần biết:</h2>
+<dl>
+<dt>Giao thức định tuyến cho mạng tổn hao năng lượng thấp (RPL - Routing Protocol for Low-power Lossy Networks)</dt><dd>Giao thức định tuyến cho mạng cảm biến không dây và mạng tổn hao năng lượng thấp, xây dựng cấu trúc định tuyến dạng cây.</dd>
+<dt>Mô hình kiến trúc IoT 3 lớp</dt><dd>mô hình cơ bản của hệ thống IoT, gồm lớp thiết bị, lớp mạng, lớp ứng dụng.</dd>
+<dt>Mô hình kiến trúc IoT 5 lớp</dt><dd>mô hình gồm các lớp: đối tượng, trừu tượng đối tượng, quản lý dịch vụ, ứng dụng, nghiệp vụ.</dd>
+<dt>Mô hình kiến trúc IoT 7 lớp</dt><dd>mô hình gồm các lớp: thiết bị, kết nối, điện toán biên, tích lũy dữ liệu, trừu tượng hóa, ứng dụng, hợp tác &amp; quy trình.</dd>
+<dt>Giao thức CoAP (Constrained Application Protocol)</dt><dd>Giao thức ứng dụng dùng cho thiết bị IoT có tài nguyên hạn chế, hoạt động qua UDP để tiết kiệm năng lượng.</dd>
+<dt>Giao thức MQTT (Message Queuing Telemetry Transport)</dt><dd>Giao thức nhắn tin sử dụng mô hình xuất bản/đăng ký, phù hợp với mạng băng thông thấp và thiết bị hạn chế tài nguyên.</dd>
+<dt>Giao thức XMPP (Extensible Messaging and Presence Protocol)</dt><dd>Giao thức nhắn tin tức thời dựa trên XML, hỗ trợ xác thực, mã hóa và tương thích cao, có thể dùng trong IoT.</dd>
+<dt>Giao thức 6LoWPAN (IPv6 over Low power Wireless Personal Area Networks)</dt><dd>Giao thức cho phép truyền IPv6 qua mạng không dây công suất thấp như IEEE 802.15.4, hỗ trợ nén tiêu đề (header) và phân mảnh gói tin.</dd>
+<dt>Chuẩn IEEE 802.15.4</dt><dd>Chuẩn cho mạng không dây tốc độ thấp, tiêu thụ năng lượng thấp, hỗ trợ nhiều cấu trúc liên kết như hình sao, lưới.</dd>
+<dt>BLE (Bluetooth Low Energy)</dt><dd>Bluetooth tiết kiệm năng lượng, phạm vi rộng, độ trễ thấp, rất phù hợp cho các ứng dụng IoT như thiết bị đeo, cảm biến.</dd>
+<dt>EPC (Electronic Product Code)</dt><dd>Mã sản phẩm điện tử lưu trên thẻ RFID, dùng để nhận dạng duy nhất sản phẩm trong chuỗi cung ứng.</dd>
+<dt>RFID (Radio Frequency Identification)</dt><dd>Công nghệ nhận dạng bằng sóng vô tuyến, gồm thẻ (tag) và đầu đọc (reader), dùng trong quản lý hàng hóa và IoT.</dd>
+<dt>Z-Wave</dt><dd>Giao thức truyền thông không dây công suất thấp, dùng trong nhà thông minh, hoạt động ở tần số 900 MHz.</dd>
+<dt>IPv6 cho IoT và 6LoWPAN</dt><dd>IPv6 có địa chỉ 128 bit, đủ để gán địa chỉ cho từng thiết bị. 6LoWPAN nén tiêu đề IPv6 để gói tin đi được trên mạng không dây công suất thấp IEEE 802.15.4, nơi khung tin chỉ dài tối đa 127 byte.</dd>
+<dt>RPL</dt><dd>giao thức định tuyến cho mạng công suất thấp và dễ mất gói (Low-Power and Lossy Networks), xây dựng cây định tuyến hướng về nút gốc.</dd>
+<dt>Kiến trúc phân tầng IoT</dt><dd>mô hình cơ bản có ba tầng: tầng cảm nhận (thiết bị, cảm biến), tầng mạng (truyền dữ liệu) và tầng ứng dụng (xử lý, hiển thị, điều khiển). Một số mô hình bổ sung thêm tầng trung gian (middleware) và tầng nghiệp vụ.</dd>
+<dt>MQTT</dt><dd>giao thức nhắn tin kiểu xuất bản/đăng ký (publish/subscribe) qua một máy chủ trung gian gọi là broker, chạy trên TCP (cổng 1883, hoặc 8883 khi dùng TLS). Có ba mức đảm bảo chuyển tin (QoS 0, 1, 2).</dd>
+<dt>CoAP</dt><dd>giao thức ứng dụng kiểu REST cho thiết bị hạn chế tài nguyên, chạy trên UDP (cổng 5683), dùng các phương thức GET, POST, PUT, DELETE; bản tin có thể yêu cầu xác nhận (Confirmable).</dd>
+<dt>AMQP</dt><dd>giao thức hướng thông điệp có hàng đợi (queue), nhấn mạnh độ tin cậy và định tuyến linh hoạt qua exchange; chạy trên TCP (cổng 5672).</dd>
+<dt>XMPP</dt><dd>giao thức nhắn tin dựa trên XML, ban đầu dùng cho chat, mở rộng được cho IoT nhờ cơ chế trạng thái hiện diện (presence); chạy trên TCP (cổng 5222).</dd>
+</dl>
+<h2>Câu hỏi lý thuyết:</h2>
+<div class="q"><p><b>Câu 1.</b> Đâu là phát biểu sai khi nói về giao thức định tuyến cho mạng tổn hao năng lượng thấp (RPL)?</p><ul class="o">
+<li>A. RPL có hỗ trợ phương thức truyền dữ liệu: đa điểm đến điểm (MP2P)</li>
+<li>B. RPL có hỗ trợ phương thức truyền dữ liệu: điểm đến đa điểm (P2MP)</li>
+<li>C. RPL không hỗ trợ phương thức truyền dữ liệu: đa điểm đến điểm (MP2P)</li>
+<li>D. RPL có hỗ trợ phương thức truyền dữ liệu: điểm đến điểm (P2P)</li>
+</ul><p class="a">Đáp án: C</p>
+</div>
+<div class="q"><p><b>Câu 2.</b> Thứ tự đúng từ lớp 1 đến lớp 5 trong mô hình tham chiếu IoT 5 lớp là:</p><ul class="o">
+<li>A. Object Abstraction, Objects, Service Management, Business, Application</li>
+<li>B. Objects, Object Abstraction, Business, Service Management, Application</li>
+<li>C. Object Abstraction, Objects, Application, Service Management, Business</li>
+<li>D. Objects, Object Abstraction, Service Management, Application, Business</li>
+</ul><p class="a">Đáp án: D</p>
+</div>
+<div class="q"><p><b>Câu 3.</b> Trong mô hình tham chiếu IoT 7 lớp, lớp &quot;Trừu tượng hóa dữ liệu&quot; không bao gồm chức năng nào sau đây?</p><ul class="o">
+<li>A. Giao tiếp với các thiết bị ở lớp 1</li>
+<li>B. Bảo vệ dữ liệu với xác thực và phân quyền thích hợp</li>
+<li>C. Lập chỉ mục dữ liệu để cung cấp quyền truy cập ứng dụng nhanh chóng</li>
+<li>D. Đảm bảo ngữ nghĩa nhất quán của dữ liệu giữa các nguồn</li>
+</ul><p class="a">Đáp án: A</p>
+</div>
+<div class="q"><p><b>Câu 4.</b> Đâu không phải là một phương pháp định danh (Identification) đối tượng trong IoT?</p><ul class="o">
+<li>A. Electronic Product Codes (EPC)</li>
+<li>B. ubiquitous Codes (uCode)</li>
+<li>C. IPv6</li>
+<li>D. Semantic</li>
+</ul><p class="a">Đáp án: D</p>
+</div>
+<div class="q"><p><b>Câu 5.</b> Phát biểu nào sau đây là đúng khi nói đến lớp Quản lý dịch vụ (Service Management) trong mô hình tham chiếu IoT 5 lớp?</p><ul class="o">
+<li>A. Lớp này cung cấp các dịch vụ theo yêu cầu của khách hàng</li>
+<li>B. Lớp này quản lý các hoạt động và dịch vụ hệ thống IoT tổng thể</li>
+<li>C. Lớp này cho phép các lập trình viên ứng dụng IoT làm việc với các đối tượng không đồng nhất mà không cần xem xét đến một nền tảng phần cứng cụ thể</li>
+<li>D. Lớp này thực hiện việc xây dựng mô hình kinh doanh, đồ thị, lưu đồ,...dựa trên dữ liệu nhận được từ lớp Ứng dụng</li>
+</ul><p class="a">Đáp án: C</p>
+</div>
+<div class="q"><p><b>Câu 6.</b> Đâu không phải là nền tảng phần cứng phổ biến để chạy các ứng dụng IoT?</p><ul class="o">
+<li>A. Arduino</li>
+<li>B. Intel Galileo</li>
+<li>C. NFC</li>
+<li>D. Raspberry Pi</li>
+</ul><p class="a">Đáp án: C</p>
+</div>
+<div class="q"><p><b>Câu 7.</b> Đâu không phải là hệ điều hành phổ biến để chạy các ứng dụng IoT?</p><ul class="o">
+<li>A. TinyOS</li>
+<li>B. Contiki</li>
+<li>C. Android</li>
+<li>D. FPGA</li>
+</ul><p class="a">Đáp án: D</p>
+</div>
+<div class="q"><p><b>Câu 8.</b> Trong thành phần ngữ nghĩa (Semantics) trong IoT, Khuyến nghị Trao đổi XML hiệu quả (EXI) đã chuyển đổi các thông điệp XML sang dạng nào để giảm băng thông và giảm thiểu kích thước lưu trữ cần thiết?</p><ul class="o">
+<li>A. Website (.html)</li>
+<li>B. Rich Text Format (.rft)</li>
+<li>C. Comma Separated Values (.csv)</li>
+<li>D. XML nhị phân</li>
+</ul><p class="a">Đáp án: D</p>
+</div>
+<div class="q"><p><b>Câu 9.</b> Mô hình tham chiếu IoT 3 lớp không bao gồm lớp nào?</p><ul class="o">
+<li>A. Lớp Kết nối</li>
+<li>B. Lớp Thiết bị</li>
+<li>C. Lớp Mạng</li>
+<li>D. Lớp Ứng dụng</li>
+</ul><p class="a">Đáp án: A</p>
+</div>
+<div class="q"><p><b>Câu 10.</b> Trong số các giao thức sau đây, giao thức nào không thuộc nhóm giao thức cơ sở hạ tầng?</p><ul class="o">
+<li>A. 6LoWPAN</li>
+<li>B. LTE-A</li>
+<li>C. XMPP</li>
+<li>D. IEEE 802.15.4</li>
+</ul><p class="a">Đáp án: C</p>
+</div>
+<div class="q"><p><b>Câu 11.</b> Giao thức nào sau đây hoạt động theo mô hình xuất bản/đăng ký (publish/subscribe) thông qua broker?</p><ul class="o">
+<li>A. CoAP</li>
+<li>B. MQTT</li>
+<li>C. DHCP</li>
+<li>D. ICMP</li>
+</ul><p class="a">Đáp án: B</p>
+</div>
+<div class="q"><p><b>Câu 12.</b> CoAP thường chạy trên giao thức tầng giao vận nào?</p><ul class="o">
+<li>A. TCP</li>
+<li>B. UDP</li>
+<li>C. SCTP</li>
+<li>D. ICMP</li>
+</ul><p class="a">Đáp án: B</p>
+</div>
+<div class="q"><p><b>Câu 13.</b> 6LoWPAN cho phép điều gì?</p><ul class="o">
+<li>A. Truyền gói IPv6 trên mạng không dây công suất thấp IEEE 802.15.4 nhờ nén tiêu đề</li>
+<li>B. Thay thế hoàn toàn giao thức TCP</li>
+<li>C. Mã hóa dữ liệu bằng thuật toán AES</li>
+<li>D. Tăng băng thông của mạng Wi-Fi</li>
+</ul><p class="a">Đáp án: A</p>
+</div>
+<h2>Gợi ý ôn tập</h2><ul>
+<li>Lập bảng so sánh MQTT, CoAP, AMQP, XMPP theo bốn tiêu chí: mô hình, giao thức vận chuyển, cổng, tình huống dùng.</li>
+<li>Ghi nhớ vì sao IoT cần IPv6 và vai trò của 6LoWPAN.</li>
+<li>Vẽ lại kiến trúc ba tầng và gắn từng công nghệ vào đúng tầng.</li>
+</ul>
+<hr><h1>Chương 4: Xây dựng ứng dụng IoT</h1>
+<h2>Các thuật ngữ, khái niệm cần biết:</h2>
+<dl>
+<dt>Arduino</dt><dd>Nền tảng phần cứng mã nguồn mở dùng để lập trình điều khiển thiết bị điện tử.</dd>
+<dt>Arduino IDE (Integrated Development Environment)</dt><dd>Môi trường lập trình tích hợp để viết mã chương trình cho các bo mạch Arduino, biên dịch mã và nạp chương trình vào bo mạch Arduino.</dd>
+<dt>Digital I/O</dt><dd>Các chân vào/ra số trên bo mạch Arduino.</dd>
+<dt>Analog I/O</dt><dd>Các chân vào/ra tương tự trên bo mạch Arduino, dùng để đọc giá trị cảm biến analog.</dd>
+<dt>Động cơ servo</dt><dd>Thiết bị điều khiển góc quay chính xác.</dd>
+<dt>LED RGB</dt><dd>Đèn LED có thể phát nhiều màu bằng cách điều chỉnh 3 màu cơ bản.</dd>
+<dt>LCD</dt><dd>Màn hình hiển thị thông tin từ Arduino.</dd>
+<dt>LED 7 đoạn</dt><dd>gồm bảy đoạn a–g và một dấu chấm. Loại anode chung nối các anode vào nguồn, đoạn sáng khi chân điều khiển ở mức LOW; loại cathode chung nối các cathode xuống đất, đoạn sáng khi chân ở mức HIGH. Mỗi đoạn cần một điện trở hạn dòng.</dd>
+<dt>Cảm biến hồng ngoại (IR)</dt><dd>phát và thu tia hồng ngoại để phát hiện vật cản ở gần; ngõ ra thường là tín hiệu số (digital) nên đọc bằng digitalRead.</dd>
+<dt>Cảm biến siêu âm HC-SR04</dt><dd>phát xung ở chân TRIG và đo độ rộng xung ở chân ECHO bằng pulseIn. Khoảng cách (cm) = thời gian (µs) × 0,0343 / 2, gần đúng bằng thời gian / 58.</dd>
+<dt>Servo</dt><dd>động cơ quay đến góc xác định từ 0 đến 180 độ; dùng thư viện Servo với lệnh attach(chân) và write(góc).</dd>
+<dt>Tín hiệu analog và digital trên Arduino</dt><dd>analogRead đọc 0–1023 từ các chân A0–A5; analogWrite xuất PWM 0–255 trên các chân có dấu ~; digitalRead/digitalWrite làm việc với hai mức HIGH và LOW.</dd>
+<dt>Điều khiển qua mạng LAN/Internet</dt><dd>Arduino ghép với mạch Ethernet hoặc Wi-Fi (như ESP8266) có thể chạy một máy chủ web nhỏ hoặc gửi bản tin MQTT; lệnh nhận được từ trình duyệt hay ứng dụng sẽ bật tắt thiết bị.</dd>
+</dl>
+<h2>Câu hỏi lý thuyết:</h2>
+<div class="q"><p><b>Câu 1.</b> Trong lập trình Arduino, câu lệnh nào cho phép chương trình dừng trong thời gian 1 giây?</p><ul class="o">
+<li>A. delay(1)</li>
+<li>B. delay(100)</li>
+<li>C. delay(1000)</li>
+<li>D. delay(0.01)</li>
+</ul><p class="a">Đáp án: C</p>
+</div>
+<div class="q"><p><b>Câu 2.</b> Trong lập trình Arduino với Board Arduino Uno R3, sử dụng hàm nào để lấy giá trị của cảm biến điện trở quang (photoresistor)?</p><ul class="o">
+<li>A. sensor()</li>
+<li>B. Serial.print(&quot;Giá trị: &quot;)</li>
+<li>C. digitalRead()</li>
+<li>D. analogRead()</li>
+</ul><p class="a">Đáp án: D</p>
+</div>
+<div class="q"><p><b>Câu 3.</b> Trong lập trình Arduino, câu lệnh: Serial.begin (9600) có ý nghĩa là gì?</p><ul class="o">
+<li>A. Khai báo sử dụng truyền Serial với tối đa 9600 khung dữ liệu</li>
+<li>B. Khai báo sử dụng truyền Serial với tốc độ baud là 9600</li>
+<li>C. Bắt đầu truyền Serial với nội dung khung dữ liệu đầu tiên có giá trị là 9600, không có ký tự kết thúc dòng</li>
+<li>D. Bắt đầu truyền Serial với nội dung khung dữ liệu đầu tiên có giá trị là 9600, có ký tự kết thúc dòng</li>
+</ul><p class="a">Đáp án: B</p>
+</div>
+<div class="q"><p><b>Câu 4.</b> Trong lập trình Arduino với Board Arduino Uno R3, câu lệnh nào sau đây là sai?</p><ul class="o">
+<li>A. pinMode(Pin5, INPUT)</li>
+<li>B. pinMode(Pin5, OUTPUT)</li>
+<li>C. pinMode(Pin5, INPUT_PULLUP)</li>
+<li>D. pinMode(Pin5, DIGITAL)</li>
+</ul><p class="a">Đáp án: D</p>
+</div>
+<div class="q"><p><b>Câu 5.</b> Board Arduino Uno R3 sử dụng nguồn điện áp bao nhiêu volt?</p><ul class="o">
+<li>A. 3V</li>
+<li>B. 5V</li>
+<li>C. 110V</li>
+<li>D. 220V</li>
+</ul><p class="a">Đáp án: B</p>
+</div>
+<div class="q"><p><b>Câu 6.</b> Trong lập trình Arduino, câu lệnh nào không thuộc nhóm hàm Digital I/O?</p><ul class="o">
+<li>A. digitalSerial()</li>
+<li>B. digitalRead()</li>
+<li>C. digitalWrite()</li>
+<li>D. pinMode()</li>
+</ul><p class="a">Đáp án: A</p>
+</div>
+<div class="q"><p><b>Câu 7.</b> Trong lập trình giao tiếp Arduino với màn hình LCD 16x2 sử dụng thư viện LiquidCrystal.h, câu lệnh nào sau đây dùng để thiết lập loại LCD sử dụng là 16 cột và 2 dòng?</p><ul class="o">
+<li>A. lcd.set(16,2);</li>
+<li>B. lcd.set(2,16);</li>
+<li>C. lcd.begin(16,2);</li>
+<li>D. lcd.begin(2,16);</li>
+</ul><p class="a">Đáp án: C</p>
+</div>
+<div class="q"><p><b>Câu 8.</b> Trong lập trình điều khiển với Arduino, nếu giá trị của sensor là 5 thì kết quả trả về của hàm constrain(sensor,10,150) là bao nhiêu?</p><ul class="o">
+<li>A. 5</li>
+<li>B. 10</li>
+<li>C. 75</li>
+<li>D. 30</li>
+</ul><p class="a">Đáp án: B</p>
+</div>
+<div class="q"><p><b>Câu 9.</b> Trong lập trình điều khiển động cơ servo, biết myservo là biến được khai báo kiểu Servo, sử dụng hàm nào để thay đổi góc quay của servo với tọa độ góc quay là 90 độ?</p><ul class="o">
+<li>A. myservo.write(90);</li>
+<li>B. write (myservo,90);</li>
+<li>C. myservo.deg(90);</li>
+<li>D. myservo.(write,90);</li>
+</ul><p class="a">Đáp án: A</p>
+</div>
+<div class="q"><p><b>Câu 10.</b> Trong Arduino, Lệnh nào sau đây giúp đọc giá trị từ một cảm biến analog gắn vào chân A0?</p><ul class="o">
+<li>A. readAnalog(A0);</li>
+<li>B. Read.analog(A0)</li>
+<li>C. analogWrite(A0);</li>
+<li>D. analogRead(A0);</li>
+</ul><p class="a">Đáp án: D</p>
+</div>
+<div class="q"><p><b>Câu 11.</b> LED 7 đoạn loại anode chung, muốn một đoạn sáng thì chân điều khiển đoạn đó phải ở mức nào?</p><ul class="o">
+<li>A. HIGH</li>
+<li>B. LOW</li>
+<li>C. Để hở (thả nổi)</li>
+<li>D. PWM 255</li>
+</ul><p class="a">Đáp án: B</p>
+</div>
+<div class="q"><p><b>Câu 12.</b> Cảm biến HC-SR04 đo được thời gian xung ECHO là 1160 µs. Khoảng cách tới vật xấp xỉ bao nhiêu (tốc độ âm thanh khoảng 343 m/s)?</p><ul class="o">
+<li>A. 10 cm</li>
+<li>B. 20 cm</li>
+<li>C. 40 cm</li>
+<li>D. 200 cm</li>
+</ul><p class="a">Đáp án: B</p>
+</div>
+<div class="q"><p><b>Câu 13.</b> Lệnh nào đặt trục servo (đã attach vào đúng chân) về góc 90 độ?</p><ul class="o">
+<li>A. servo.write(90);</li>
+<li>B. servo.read(90);</li>
+<li>C. servo.attach(90);</li>
+<li>D. analogRead(90);</li>
+</ul><p class="a">Đáp án: A</p>
+</div>
+<hr><h2>Ví dụ mã Arduino</h2>
+<pre><code>// Bài 1: LED nhấp nháy ở chân số 9
+void setup() {
+  pinMode(9, OUTPUT);      // chân 9 là ngõ ra điều khiển LED
+}
+
+void loop() {
+  digitalWrite(9, HIGH);   // bật LED
+  delay(1000);             // chờ 1 giây
+  digitalWrite(9, LOW);    // tắt LED
+  delay(1000);             // chờ 1 giây
+}</code></pre>
+<pre><code>// Bài 2: đo khoảng cách bằng HC-SR04, cảnh báo 3 mức bằng LED
+const unsigned int TRIG_PIN = 7;
+const unsigned int ECHO_PIN = 8;
+int LED_G = 4;   // xanh: xa (&gt; 200 cm)
+int LED_Y = 3;   // vàng: trung bình (50 đến 200 cm)
+int LED_R = 2;   // đỏ: gần (&lt; 50 cm)
+
+void setup() {
+  pinMode(TRIG_PIN, OUTPUT);
+  pinMode(ECHO_PIN, INPUT);
+  pinMode(LED_G, OUTPUT);
+  pinMode(LED_Y, OUTPUT);
+  pinMode(LED_R, OUTPUT);
+  Serial.begin(9600);
+}
+
+void loop() {
+  // Phát xung 10 µs ở chân TRIG
+  digitalWrite(TRIG_PIN, LOW);
+  delayMicroseconds(2);
+  digitalWrite(TRIG_PIN, HIGH);
+  delayMicroseconds(10);
+  digitalWrite(TRIG_PIN, LOW);
+
+  // Đo độ rộng xung ECHO (µs) rồi đổi ra cm (khoảng 29 µs cho mỗi cm, tính cả đi và về)
+  const unsigned long duration = pulseIn(ECHO_PIN, HIGH);
+  int distance = duration / 29 / 2;
+
+  if (duration == 0) {
+    Serial.println(&quot;Warning: no pulse from sensor&quot;);
+  } else {
+    Serial.print(&quot;distance to nearest object: &quot;);
+    Serial.println(distance);
+    Serial.println(&quot;cm&quot;);
+  }
+
+  // Đèn đỏ khi vật ở gần
+  if (distance &lt; 50) {
+    digitalWrite(LED_R, HIGH);
+  } else {
+    digitalWrite(LED_R, LOW);
+  }
+  // Đèn xanh khi vật ở xa
+  if (distance &gt; 200) {
+    digitalWrite(LED_G, HIGH);
+  } else {
+    digitalWrite(LED_G, LOW);
+  }
+  // Đèn vàng khi vật ở khoảng giữa
+  if (distance &lt;= 200 &amp;&amp; distance &gt;= 50) {
+    digitalWrite(LED_Y, HIGH);
+  } else {
+    digitalWrite(LED_Y, LOW);
+  }
+  delay(100);
+}</code></pre>
+</body>
+</html>
